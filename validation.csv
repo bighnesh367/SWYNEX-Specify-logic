@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"output=1 only for T08 (reset=0 enable=1 input_a=1 input_b=1); all 16 rows match expected_output","output=1 for T08 only; 16/16 rows matched expected_output",PASS,"Row T01-T16 in truth_table_working.csv (run.py output)"
+T02,Missing or empty input,"Flagged MISSING_INPUT / INVALID; blank NOT silently replaced with 0","T17_SYN (blank input_a) -> computed_output=INVALID, status=MISSING_INPUT",PASS,"Row T17_SYN in truth_table_working.csv"
+T03,Constraint violation,"Flagged CONSTRAINT_VIOLATION / INVALID when input is outside {0,1}","T18_SYN (input_a=8) -> computed_output=INVALID, status=CONSTRAINT_VIOLATION",PASS,"Row T18_SYN in truth_table_working.csv"
